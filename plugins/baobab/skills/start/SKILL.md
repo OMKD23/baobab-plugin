@@ -74,22 +74,22 @@ In dieser Reihenfolge anbieten:
 3. **Ersatzstimme des Rechners:** den Text als `eingang/<name>.txt` speichern, dann `python werkzeug/stimme.py --text eingang/<name>.txt --aus eingang/<name>.wav`. Kostenlos, klingt nach Computer. Gut zum Ausprobieren.
 
 ## Plan (die ersten 7 Tage)
-Der Plan ist fest, 8 Reels. Schreib ihn mit leeren Haken nach `mein-plan.md` und zeig ihn.
-| Tag | Reel | Straße | Thema |
+Fest ist nur die Struktur, 8 Reels. **Gib kein Thema vor und nenne keine Tagesthemen:** Das Thema entsteht erst bei „Heute“ aus den Impulsen (oder die Person bringt ihr eigenes mit). Trag es dann in die Spalte „Dein Thema“ ein. Schreib den Plan mit leeren Haken nach `mein-plan.md` und zeig ihn.
+| Tag | Reel | Straße | Dein Thema |
 |---|---|---|---|
-| 1 | 1 | Look | Wer ich bin und wofür ich stehe |
-| 2 | 2 | Look | Der häufigste Irrtum |
-| 3 | 3 | Story Teil 1, abends | Eine erfundene Figur tappt in eine Falle |
-| 4 | 4 und 5 | Story Teil 2 morgens, Teil 3 abends | Wende und Lehre |
-| 5 | 6 | Look | Ein Tipp für heute |
-| 6 | 7 | Einzel-Story | Ein echter Moment aus meiner Arbeit |
-| 7 | 8 | Look | So arbeite ich, und wann ich abrate |
+| 1 | 1 | Look | |
+| 2 | 2 | Look | |
+| 3 | 3 | Story Teil 1, abends | |
+| 4 | 4 und 5 | Story Teil 2 morgens, Teil 3 abends | |
+| 5 | 6 | Look | |
+| 6 | 7 | Einzel-Story | |
+| 7 | 8 | Look | |
 
 Ein verpasster Tag ist kein Problem: Der Plan zählt Schritte, nicht Kalendertage. Nur die drei Story-Teile bleiben dicht beieinander.
 Frag danach: „Hast du schon eigene Ideen oder Notizen?“ Wenn ja, schreib sie nach `impulse.md`.
 
 ## Impulse
-Gibt es das Werkzeug `ablauf` vom Server, ruf `ablauf` mit `schritt: "impulse"` auf und folge ihm. Sonst: drei Themen zum Tag aus `mein-plan.md` vorschlagen, passend zu `marke/brand-dna.txt`, plus Passendes aus `impulse.md`. Die Person wählt eine Nummer. Gewähltes in `impulse.md` abhaken.
+Gibt es das Werkzeug `ablauf` vom Server, ruf `ablauf` mit `schritt: "impulse"` auf und folge ihm. Sonst: drei Themen vorschlagen, die Vertrauen aufbauen, passend zu `marke/brand-dna.txt` und zur Straße des Tages, plus Passendes aus `impulse.md`. Die Person wählt eine Nummer. Gewähltes in `impulse.md` abhaken.
 Passt nichts, oder die Person schreibt **Recherche**: ruf `ablauf` mit `schritt: "recherche"` auf. Ohne Server: nach einem Ja ein paar Minuten im Netz suchen, welche Fragen ihre Zielgruppe gerade stellt, und fünf Themen mit Quelle und Datum nach `impulse.md` schreiben.
 
 ## Hooks
