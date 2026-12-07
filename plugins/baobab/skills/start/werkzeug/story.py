@@ -54,9 +54,13 @@ def whisper_zeiten(roh, woerter):
     except ImportError:
         return None
     import difflib
-    m = WhisperModel(os.environ.get("BAOBAB_WHISPER", "base"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(roh, language="de", word_timestamps=True)
-    erkannt = [(norm(w.word), w.start) for s in segs for w in s.words if norm(w.word)]
+    try:
+        m = WhisperModel(os.environ.get("BAOBAB_WHISPER", "base"), device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(roh, language="de", word_timestamps=True)
+        erkannt = [(norm(w.word), w.start) for s in segs for w in s.words if norm(w.word)]
+    except Exception as e:  # Modell nicht ladbar oder Aufnahme nicht lesbar: dann schaetzen
+        print(f"Hinweis: Genaue Untertitel gingen nicht ({type(e).__name__}), ich schaetze die Zeiten.", file=sys.stderr)
+        return None
     if not erkannt: return None
     unsere = [norm(w) for w in woerter]
     zeiten = [None] * len(unsere)
@@ -323,6 +327,10 @@ def bild(t, story, st, gr, satz_t, schnitte, cache, ab_zeit=(None, None)):
         akt = [x for x in gr if x["t"] <= t + 0.02 and x["satz"] == si] or ([gr[0]] if si == 0 else [])
         alt = next((saetze[j]["szene"].get("pose", "ruhig") for j in range(qi - 1, -1, -1) if saetze[j].get("szene")), "ruhig")
         kapitel.zeichne(img, t, saetze[qi], qi, sum(1 for x in saetze if x.get("szene")), t0, satz_t[qi + 1], akt[-1] if akt else None, alt, ak, cache, st)
+        if story.get("teil"):  # Kennzeichnung "Beispiel · Teil X von 3" auch im Kapitel-Stil
+            d = ImageDraw.Draw(img); f = schrift(SCHRIFT_FETT, 32); tb = d.textlength(story["teil"], font=f)
+            d.rounded_rectangle([(W - tb) / 2 - 20, 252, (W + tb) / 2 + 20, 302], 25, fill=ak)
+            d.text((W / 2, 277), story["teil"], font=f, fill=(15, 20, 26), anchor="mm")
         return img
     if story.get("stil") == "figur":
         import figur
@@ -388,11 +396,11 @@ def main():
     ap.add_argument("--takt", type=float, default=1.5, help="Sekunden zwischen Bildwechseln, aus dem Bauplan des Vorbilds")
     ap.add_argument("--tempo", type=float, default=1.0, help="Sprechtempo-Faktor (KI-Stimmen oft 1,1 bis 1,3), eigene Stimme meist 1,0")
     a = ap.parse_args()
-    story = json.load(open(a.story, encoding="utf-8"))
-    if not 3 <= len(story.get("saetze", [])) <= 12: sys.exit("Bitte 3 bis 12 Sätze in die Story-Datei schreiben.")
+    story = json.load(open(a.story, encoding="utf-8-sig"))
+    if not 2 <= len(story.get("saetze", [])) <= 16: sys.exit("Bitte 2 bis 16 Sätze in die Story-Datei schreiben.")
     st = dict(STANDARD)
     if os.path.exists(a.setup):
-        s = json.load(open(a.setup, encoding="utf-8")); st.update(s.get("farben", {})); st["absender"] = s.get("absender", ""); st["logo"] = s.get("logo", "")
+        s = json.load(open(a.setup, encoding="utf-8-sig")); st.update(s.get("farben", {})); st["absender"] = s.get("absender", ""); st["logo"] = s.get("logo", "")
     with tempfile.TemporaryDirectory() as tmp:
         spur, woerter, satz_t, kunst_t, ende, roh_s, sprech_s, info = ton_bauen(a.audio, story, tmp, a.tempo)
         gr = gruppen(woerter); schnitte = ausschnitte(gr, satz_t, a.takt)
@@ -457,4 +465,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileNotFoundError as e:
+        if "ffmpeg" in str(e) or "ffprobe" in str(e) or getattr(e, "winerror", 0) == 2:
+            sys.exit("Eine Datei oder ffmpeg wurde nicht gefunden. Pruef die Dateinamen. Wurde ffmpeg gerade erst installiert, starte die Claude-App neu.")
+        raise

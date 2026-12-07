@@ -3,10 +3,10 @@
 #   python werkzeug/titelbild.py --zeilen "WO LERNST DU KI|MIT LEUTEN WIE DIR?" --akzent KI --aus fertig/titelbild.png
 #   optional: --foto eingang/bild-1.png  --dach "KI-ELEFANTEN-CLUB"  --logo logo.png  --setup mein-setup.json
 # Regeln:
-#   - 2 bis 4 Zeilen, Großbuchstaben, Schrift Inter 800 (liegt als Inter-Variable.ttf neben dieser Datei), sonst Segoe UI / Arial fett
+#   - 1 bis 4 Zeilen, Großbuchstaben, Schrift Inter 800 (liegt als Inter-Variable.ttf neben dieser Datei), sonst Segoe UI / Arial fett
 #   - Startgröße 109 px, wird in 2-px-Schritten bis 71 px verkleinert, bis die breiteste Zeile in 962 px passt
 #   - passt es nicht, bricht das Werkzeug anders um (bis 4 Zeilen); klappt auch das nicht, meldet es das und schneidet NIE ab
-#   - genau ein Akzentwort in der Akzentfarbe, in einer Zeile mit mindestens 2 Wörtern
+#   - genau ein Akzentwort in der Akzentfarbe
 #   - letzte Zeile endet bei y = 1420, darunter liegt im Feed die Bedienung
 #   - ohne Foto: dunkler Verlauf in den Markenfarben
 import argparse, json, os, sys
@@ -89,19 +89,15 @@ def umbrechen(woerter, maxzeilen=4):
 
 
 def akzent_ort(zeilen, wort):
-    """(zeile, wortnummer) des Akzentworts; die Zeile braucht mindestens 2 Wörter."""
+    """(zeile, wortnummer) des Akzentworts, ohne Angabe das letzte Wort."""
     if wort:
         for zi, z in enumerate(zeilen):
             ws = z.split()
             for wi, w in enumerate(ws):
-                if w.strip(".,!?:;").upper() == wort.strip(".,!?:;").upper() and len(ws) >= 2:
+                if w.strip(".,!?:;").upper() == wort.strip(".,!?:;").upper():
                     return zi, wi
-        sys.exit(f"Das Akzentwort „{wort}“ steht nicht in einer Zeile mit mindestens 2 Wörtern.")
-    for zi in range(len(zeilen) - 1, -1, -1):
-        ws = zeilen[zi].split()
-        if len(ws) >= 2:
-            return zi, len(ws) - 1
-    sys.exit("Keine Zeile mit mindestens 2 Wörtern, ein Akzentwort ist so nicht möglich.")
+        sys.exit(f"Das Akzentwort „{wort}“ steht nicht in den Zeilen.")
+    return len(zeilen) - 1, len(zeilen[-1].split()) - 1
 
 
 def hintergrund(foto, st):
@@ -122,17 +118,17 @@ def hintergrund(foto, st):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--zeilen", required=True, help="Hook-Zeilen, getrennt mit | (2 bis 4)")
+    ap.add_argument("--zeilen", required=True, help="Hook-Zeilen, getrennt mit | (1 bis 4)")
     ap.add_argument("--akzent", default=""); ap.add_argument("--dach", default="")
     ap.add_argument("--foto", default=""); ap.add_argument("--logo", default="")
     ap.add_argument("--aus", required=True); ap.add_argument("--setup", default="mein-setup.json")
     a = ap.parse_args()
     st = dict(STANDARD)
     if os.path.exists(a.setup):
-        s = json.load(open(a.setup, encoding="utf-8")); st.update(s.get("farben", {})); st["absender"] = s.get("absender", "")
+        s = json.load(open(a.setup, encoding="utf-8-sig")); st.update(s.get("farben", {})); st["absender"] = s.get("absender", "")
     zeilen = [z.strip().upper() for z in a.zeilen.split("|") if z.strip()]
-    if not 2 <= len(zeilen) <= 4:
-        sys.exit("Bitte 2 bis 4 Zeilen angeben, getrennt mit |.")
+    if not 1 <= len(zeilen) <= 4:
+        sys.exit("Bitte 1 bis 4 Zeilen angeben, getrennt mit |.")
     gefunden = passt(zeilen); hinweis = ""
     if not gefunden:
         neu = umbrechen(" ".join(zeilen).split())

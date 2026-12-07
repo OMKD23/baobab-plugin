@@ -109,13 +109,15 @@ def bild(szenen, i, t, t0, t1, st):
             x += d.textlength(w + " ", font=f); k += 1
         y += 125
     if sz.get("text"):
-        fu = schrift(SCHRIFT_NORMAL, 50); uz = umbruch(d, sz["text"], fu, W - 180); y = int(H * 0.88) - 70 * len(uz)
+        fu = schrift(SCHRIFT_NORMAL, 50); uz = umbruch(d, sz["text"], fu, W - 180); y = int(H * 0.80) - 70 * len(uz)
+        bb = max(d.textlength(z, font=fu) for z in uz)
+        d.rounded_rectangle([(W - bb) / 2 - 28, y - 16, (W + bb) / 2 + 28, y + 70 * len(uz) + 10], 22, fill=(0, 0, 0))
         for z in uz:
-            b = d.textlength(z, font=fu)
-            d.rounded_rectangle([(W - b) / 2 - 24, y - 8, (W + b) / 2 + 24, y + 62], 14, fill=(0, 0, 0))
-            d.text(((W - b) / 2, y), z, font=fu, fill=fg); y += 70
+            d.text(((W - d.textlength(z, font=fu)) / 2, y), z, font=fu, fill=fg); y += 70
     if st.get("absender"):
         d.text((W // 2, int(H * 0.14)), st["absender"], font=schrift(SCHRIFT_NORMAL, 40), fill=(150, 150, 160), anchor="mm")
+    if st.get("logo_bild"):
+        logo = st["logo_bild"]; img.paste(logo, ((W - logo.width) // 2, int(H * 0.055)), logo)
     s = 1.12 - 0.12 * min(1, lt / 0.4) + 0.02 * lt / max(0.1, t1 - t0)
     nw, nh = int(W * s), int(H * s)
     return img.resize((nw, nh)).crop(((nw - W) // 2, (nh - H) // 2, (nw - W) // 2 + W, (nh - H) // 2 + H))
@@ -127,11 +129,17 @@ def main():
     ap.add_argument("--aus", required=True); ap.add_argument("--setup", default="mein-setup.json")
     ap.add_argument("--titelbild", help="PNG fuer Bild 1 und Cover: die ersten 5 Bilder (0,17 s) zeigen es, Ton unveraendert")
     a = ap.parse_args()
-    szenen = json.load(open(a.szenen, encoding="utf-8"))
+    if not os.path.exists(a.szenen): sys.exit(f"Datei nicht gefunden: {a.szenen}")
+    szenen = json.load(open(a.szenen, encoding="utf-8-sig"))
     if not 2 <= len(szenen) <= 6: sys.exit("Bitte 2 bis 6 Szenen in die Szenen-Datei schreiben.")
     st = dict(STANDARD)
-    if os.path.exists(a.setup): st.update(json.load(open(a.setup, encoding="utf-8")).get("farben", {}))
-    if os.path.exists(a.setup): st["absender"] = json.load(open(a.setup, encoding="utf-8")).get("absender", "")
+    for datei in (a.audio, a.szenen, a.titelbild):
+        if datei and not os.path.exists(datei): sys.exit(f"Datei nicht gefunden: {datei}")
+    if os.path.exists(a.setup):
+        mein = json.load(open(a.setup, encoding="utf-8-sig"))
+        st.update(mein.get("farben", {})); st["absender"] = mein.get("absender", "")
+        if mein.get("logo") and os.path.exists(mein["logo"]):
+            logo = Image.open(mein["logo"]).convert("RGBA"); logo.thumbnail((260, 120)); st["logo_bild"] = logo
     with tempfile.TemporaryDirectory() as tmp:
         ton, wechsel, roh, stimme = ton_bauen(a.audio, szenen, tmp)
         total = dauer(ton); grenzen = wechsel + [total]
@@ -159,4 +167,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileNotFoundError as e:
+        if "ffmpeg" in str(e) or "ffprobe" in str(e) or getattr(e, "winerror", 0) == 2:
+            sys.exit("ffmpeg oder ffprobe wurde nicht gefunden. Installiere ffmpeg und starte die Claude-App neu.")
+        raise
