@@ -294,18 +294,12 @@ def kinetik(img, t, szene, t0, st, fg, ak):
 
 
 def kopfzeile(img, story, st, fg, ak, cache):
-    """Teil X von 3 (oder Logo) links, Absender rechts, unter den oberen 12 %."""
-    d = ImageDraw.Draw(img); y_kopf = int(H * 0.125); x = 60
-    if st.get("logo") and os.path.exists(st["logo"]):
-        if "logo" not in cache:
-            lg = Image.open(st["logo"]).convert("RGBA"); f = 96 / max(lg.size); cache["logo"] = lg.resize((int(lg.width * f), int(lg.height * f)))
-        lg = cache["logo"]; img.paste(lg, (x, y_kopf - lg.height // 2), lg); x += lg.width + 24
+    """Teil X von 3 in der zweiten Zeile. Logo und Schriftzug darüber setzt kopf.py."""
+    d = ImageDraw.Draw(img); y_kopf = 344; x = 56
     if story.get("teil"):
         f = schrift(SCHRIFT_FETT, 44); tb = d.textlength(story["teil"], font=f)
         d.rounded_rectangle([x, y_kopf - 34, x + tb + 48, y_kopf + 34], 34, fill=ak)
         d.text((x + 24, y_kopf), story["teil"], font=f, fill=farbe(st["hintergrund"]), anchor="lm")
-    if st.get("absender"):
-        text_mit_rand(d, (W - 60, y_kopf), st["absender"], schrift(SCHRIFT_NORMAL, 40), fg, anchor="rm", breite=3)
 
 
 def bild(t, story, st, gr, satz_t, schnitte, cache, ab_zeit=(None, None)):
@@ -329,15 +323,14 @@ def bild(t, story, st, gr, satz_t, schnitte, cache, ab_zeit=(None, None)):
         kapitel.zeichne(img, t, saetze[qi], qi, sum(1 for x in saetze if x.get("szene")), t0, satz_t[qi + 1], akt[-1] if akt else None, alt, ak, cache, st)
         if story.get("teil"):  # Kennzeichnung "Beispiel · Teil X von 3" auch im Kapitel-Stil
             d = ImageDraw.Draw(img); f = schrift(SCHRIFT_FETT, 32); tb = d.textlength(story["teil"], font=f)
-            d.rounded_rectangle([(W - tb) / 2 - 20, 252, (W + tb) / 2 + 20, 302], 25, fill=ak)
-            d.text((W / 2, 277), story["teil"], font=f, fill=(15, 20, 26), anchor="mm")
+            d.rounded_rectangle([(W - tb) / 2 - 20, 264, (W + tb) / 2 + 20, 310], 23, fill=ak)
+            d.text((W / 2, 287), story["teil"], font=f, fill=(15, 20, 26), anchor="mm")
         return img
     if story.get("stil") == "figur":
         import figur
         qi = max([i for i in range(si + 1) if saetze[i].get("szene")] or [si])
         figur.zeichne(img, t, saetze[qi], -0.35 if qi == 0 else satz_t[qi], ab_zeit, ak)
-        kopfzeile(img, story, dict(st, absender=""), figur.TINTE, ak, cache)
-        if st.get("absender"): d.text((W - 60, int(H * 0.125)), st["absender"], font=schrift(SCHRIFT_FETT, 38), fill=figur.TINTE, anchor="rm")
+        kopfzeile(img, story, st, figur.TINTE, ak, cache)
         akt = [x for x in gr if x["t"] <= t] or gr[:1]
         if akt:
             f = schrift(SCHRIFT_FETT, 74); zs = umbruch(d, akt[-1]["text"], f, W - 140); y = 1660 - 45 * (len(zs) - 1)
@@ -455,9 +448,11 @@ def main():
                               "-r", str(FPS), "-i", "-", "-i", ton, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
                               "-c:a", "copy", "-shortest", "-movflags", "+faststart", a.aus], stdin=subprocess.PIPE)
         cache = {}
+        import kopf
+        marke = kopf.ebene(a.setup)
         for fi in range(int(dauer(ton) * FPS)):
             if titel is not None and fi < 5: p.stdin.write(titel.tobytes()); continue
-            p.stdin.write(bild(fi / FPS, story, st, gr, satz_t, schnitte, cache, ab_zeit).tobytes())
+            p.stdin.write(kopf.stempeln(bild(fi / FPS, story, st, gr, satz_t, schnitte, cache, ab_zeit), marke).tobytes())
         p.stdin.close(); p.wait()
     print(json.dumps({"datei": a.aus, "dauer_s": round(dauer(a.aus), 1), "aufnahme_s": round(roh_s, 1), "sprechzeit_s": round(sprech_s, 1),
                       "saetze_ab_s": [round(x, 1) for x in satz_t[:-1]], "kunstpause_ab_s": [round(x, 1) for x in kunst_t],

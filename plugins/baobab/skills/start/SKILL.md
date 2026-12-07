@@ -68,11 +68,12 @@ Siehst du nur das Bild und hast keinen Dateipfad, oder lässt sich die Datei nic
 
 ## Start (Setup, so kurz wie möglich)
 Gibt es `mein-setup.json` schon, frag nur, was sie ändern will. Liegen schon Unterlagen in `marke/`, lies sie und frag nichts, was dort steht.
-Die Person soll hier alles erfahren, was sie wissen muss, ohne eine Anleitung zu lesen. Sag zu Beginn: „Wir richten jetzt ein: drei kurze Fragen, deine Farben, ein Technik-Check, dann dein erstes Probe-Reel. Fragt dich die App um Erlaubnis, lies kurz und bestätige.“ Nenn vor jedem Schritt in einem Satz, was gleich passiert.
+Die Person soll hier alles erfahren, was sie wissen muss, ohne eine Anleitung zu lesen. Sag zu Beginn: „Wir richten jetzt ein: drei kurze Fragen, deine Farben, dein Logo und Schriftzug, ein Technik-Check, dann dein erstes Probe-Reel. Fragt dich die App um Erlaubnis, lies kurz und bestätige.“ Nenn vor jedem Schritt in einem Satz, was gleich passiert.
 1. **Eine Nachricht, drei Fragen:** „Wie heißt du im Reel, was bietest du an, und für wen genau?“ Speichern in `marke/brand-dna.txt`.
 2. **Ein Angebot:** „Hast du Farben, Logo oder Fotos? Zieh sie einfach hier in den Chat, ich lege sie richtig ab. Sonst schreib weiter.“ Aus Bild oder Logo liest du drei Farben ab (Fotos nach `marke/fotos/`, Schmuckbilder nach `marke/bilder/`). Ohne Material nimmst du Wald: Hintergrund #0F3D3E, Text #FFF6E9, Akzent #FFB627. Speichern in `marke/styleguide.txt`. Nenn in einem Satz die drei Farben, die du genommen hast, und dass sie sie jederzeit ändern kann. Bei „weiter“ nicht nachhaken.
+**Dein Kopf im Reel:** Sag: „Oben links kommt in jedes Reel dein Logo als runder Stempel, oben rechts ein kleiner Schriftzug.“ Frag: „Was soll oben rechts stehen? Höchstens 24 Zeichen, zum Beispiel dein Name, deine Marke oder deine Webadresse.“ Ist es länger, schlag eine kürzere Fassung vor und warte auf ein Ja. Fehlt noch ein Logo, frag einmal: „Hast du ein Logo? Zieh es hier rein. Sonst nehme ich deine Anfangsbuchstaben.“ Hat die Person ihr Setup schon und in `mein-setup.json` fehlt `label`, frag das einmal vor dem nächsten Reel.
 3. **Technik prüfen:** `python --version`, `ffmpeg -version`, `ffprobe -version`, `python -c "import numpy, PIL"`. Fehlt etwas: in einem Satz erklären, nach einem Ja installieren (Windows `winget install -e --id Python.Python.3.12` bzw. `winget install -e --id Gyan.FFmpeg`, Mac `brew install python ffmpeg`, Pakete `python -m pip install numpy pillow`). Meldet Windows nach einer Installation das Programm weiter als unbekannt: Die Person soll die Claude-App ganz schließen, neu öffnen und wieder „Start“ schreiben. Heißt `python` auf dem Rechner `py` oder `python3`, nimm diesen Namen in allen Befehlen. Fehlt `winget` (Windows): Die Person installiert die App „App-Installer“ aus dem Microsoft Store. Fehlt `brew` (Mac): Die Person installiert Homebrew selbst von https://brew.sh. Meldet pip `externally-managed-environment`: `python3 -m venv .venv`, Pakete dort installieren und in allen Befehlen `.venv/bin/python` nehmen. `faster-whisper` (genaue Untertitel, Sprachmodell etwa 150 MB) erst anbieten, wenn jemand Stil A1, B1 oder „Vorbild“ wählt.
-4. `mein-setup.json` selbst schreiben, ohne Fragen: `{"stimme": "", "absender": "<Name>", "farben": {"hintergrund": "#...", "text": "#...", "akzent": "#..."}}`. `stimme` bleibt leer, bis die Person beim ersten Reel gewählt hat (dann `elevenlabs` oder `rechner`). Liegt `marke/logo.png` da, zusätzlich `"logo": "marke/logo.png"`.
+4. `mein-setup.json` selbst schreiben, ohne Fragen: `{"stimme": "", "absender": "<Name>", "label": "<Schriftzug, höchstens 24 Zeichen>", "farben": {"hintergrund": "#...", "text": "#...", "akzent": "#..."}}`. `stimme` bleibt leer, bis die Person beim ersten Reel gewählt hat (dann `elevenlabs` oder `rechner`). Liegt `marke/logo.png` da, zusätzlich `"logo": "marke/logo.png"`.
 5. **Probe-Reel:** `python werkzeug/reel.py --audio beispiel/probe.mp3 --szenen beispiel/szenen.json --aus fertig/probe-reel.mp4`. Sag dazu: Das ist eine KI-Stimme von ElevenLabs, so ähnlich klingen auch deine Reels, wenn du ElevenLabs nutzt. Nimm fürs Probe-Reel nie die Ersatzstimme des Rechners.
 6. **Kurz erklärt**, in genau einer Nachricht, in dieser Form:
    - Dein Probe-Reel liegt in `fertig`, schau es mit Ton an.
@@ -148,8 +149,8 @@ Stil A1 hat eine eigene dunkle Farbwelt, aus den Markenfarben kommt nur die Akze
 
 ## Feinschliff (nach jedem Bauen)
 Sag: „Schau das Reel einmal an. Was willst du noch schärfen? Soundeffekte, Text, Farben, ein Bild oder das Tempo? Oder passt es?“
-- **Soundeffekte** bei Stil 0 und Galerie-Stilen: `python werkzeug/klang.py --video fertig/<name>.mp4 --aus fertig/<name>-ton.mp4`. Die Töne erzeugt der Rechner selbst. Die Fassung mit `-ton` ist dann die zum Posten.
-- A1, B1 und Storys haben die Soundeffekte schon: sag das, nichts doppelt drauflegen.
+- **Soundeffekte** bei Galerie-Stilen: `python werkzeug/klang.py --video fertig/<name>.mp4 --aus fertig/<name>-ton.mp4`. Die Töne erzeugt der Rechner selbst. Die Fassung mit `-ton` ist dann die zum Posten.
+- 0, A1, B1 und Storys haben die Soundeffekte schon: sag das, nichts doppelt drauflegen.
 - Andere Wünsche: in Text-, Szenen- oder Seitendatei ändern und neu bauen, danach bei Bedarf wieder Soundeffekte. Nach zwei Runden: „Gut ist besser als perfekt, wollen wir das nächste machen?“
 
 ## Einzel-Story (ein Reel, z. B. Tag 6)
@@ -216,6 +217,7 @@ Speichern als `fertig/<name>-beschreibung.txt`: 3 bis 5 Zeilen (erste Zeile mach
 
 ## Regeln
 - Nach jedem fertigen Reel den Haken in `mein-plan.md` setzen.
+- Logo-Stempel oben links und Schriftzug oben rechts setzen die Werkzeuge selbst aus `mein-setup.json`. Nichts davon in Szenen, Texte oder Seiten einbauen. Nach dem Bauen ansehen: Ist der Stempel gut erkennbar und verdeckt er nichts?
 - Nichts posten. Das macht die Person selbst.
 - Programme in `werkzeug/` nicht ändern. Klappt etwas nicht: Fehler in einfachen Worten, ein nächster Schritt.
 - Keine fremde Musik einbauen. Aufnahmen und Reels bleiben auf dem Rechner der Person.

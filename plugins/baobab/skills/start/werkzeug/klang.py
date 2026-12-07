@@ -1,4 +1,4 @@
-# Feinschliff: Soundeffekte auf ein fertiges Reel (Stil 0 und Galerie-Stile; story.py hat sie schon)
+# Feinschliff: Soundeffekte auf ein Reel in einem Galerie-Stil (reel.py und story.py haben sie schon)
 # Aufruf:  python werkzeug/klang.py --video fertig/name.mp4 --aus fertig/name-ton.mp4
 # Die Töne erzeugt der Rechner selbst: ein Schlag zu Beginn, ein Wusch nach jeder Sprechpause.
 import argparse, os, re, subprocess, sys, tempfile, wave

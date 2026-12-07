@@ -114,10 +114,6 @@ def bild(szenen, i, t, t0, t1, st):
         d.rounded_rectangle([(W - bb) / 2 - 28, y - 16, (W + bb) / 2 + 28, y + 70 * len(uz) + 10], 22, fill=(0, 0, 0))
         for z in uz:
             d.text(((W - d.textlength(z, font=fu)) / 2, y), z, font=fu, fill=fg); y += 70
-    if st.get("absender"):
-        d.text((W // 2, int(H * 0.14)), st["absender"], font=schrift(SCHRIFT_NORMAL, 40), fill=(150, 150, 160), anchor="mm")
-    if st.get("logo_bild"):
-        logo = st["logo_bild"]; img.paste(logo, ((W - logo.width) // 2, int(H * 0.055)), logo)
     s = 1.12 - 0.12 * min(1, lt / 0.4) + 0.02 * lt / max(0.1, t1 - t0)
     nw, nh = int(W * s), int(H * s)
     return img.resize((nw, nh)).crop(((nw - W) // 2, (nh - H) // 2, (nw - W) // 2 + W, (nh - H) // 2 + H))
@@ -138,8 +134,8 @@ def main():
     if os.path.exists(a.setup):
         mein = json.load(open(a.setup, encoding="utf-8-sig"))
         st.update(mein.get("farben", {})); st["absender"] = mein.get("absender", "")
-        if mein.get("logo") and os.path.exists(mein["logo"]):
-            logo = Image.open(mein["logo"]).convert("RGBA"); logo.thumbnail((260, 120)); st["logo_bild"] = logo
+    import kopf
+    marke = kopf.ebene(a.setup)
     with tempfile.TemporaryDirectory() as tmp:
         ton, wechsel, roh, stimme = ton_bauen(a.audio, szenen, tmp)
         total = dauer(ton); grenzen = wechsel + [total]
@@ -159,7 +155,7 @@ def main():
             if titel is not None and fi < 5:
                 p.stdin.write(titel.tobytes()); continue
             t = fi / FPS; i = max(j for j in range(len(szenen)) if grenzen[j] <= t)
-            p.stdin.write(bild(szenen, i, t, grenzen[i], grenzen[i + 1], st).tobytes())
+            p.stdin.write(kopf.stempeln(bild(szenen, i, t, grenzen[i], grenzen[i + 1], st), marke).tobytes())
         p.stdin.close(); p.wait()
     print(json.dumps({"datei": a.aus, "dauer_s": round(dauer(a.aus), 1), "aufnahme_s": round(roh, 1),
                       "stimme_nach_pausenschnitt_s": round(stimme, 1), "szenenwechsel_s": [round(x, 1) for x in wechsel]},

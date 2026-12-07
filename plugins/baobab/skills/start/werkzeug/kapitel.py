@@ -130,20 +130,12 @@ def figur(d, cx, fuss_y, t, pose_alt, pose_neu, k, ak):
 def zeichne(img, t, satz, si, n, t0, t_ende, gruppe, pose_alt, ak, cache, st):
     sz = satz.get("szene", {}); d = ImageDraw.Draw(img)
     img.paste(grund(cache, ak)); sterne(d, t, cache)
-    # Kopf: Logo links, Absender rechts
-    if st.get("logo") and __import__("os").path.exists(st["logo"]):
-        if "k_logo" not in cache:
-            lg = Image.open(st["logo"]).convert("RGBA"); f = 92 / max(lg.size); lg = lg.resize((int(lg.width * f), int(lg.height * f)))
-            kachel = Image.new("RGBA", (112, 112), (0, 0, 0, 0)); ImageDraw.Draw(kachel).rounded_rectangle([0, 0, 111, 111], 24, fill=(30, 36, 44))
-            kachel.paste(lg, ((112 - lg.width) // 2, (112 - lg.height) // 2), lg); cache["k_logo"] = kachel
-        img.paste(cache["k_logo"], (64, 170), cache["k_logo"])
-    if st.get("absender"): d.text((W - 64, 226), st["absender"], font=font(FETT, 36), fill=HELL, anchor="rm")
     # Kapitelzeile + Fortschritt
     titel = sz.get("kapitel", "")
-    d.text((64, 330), f"{si + 1:02d}  /  {n:02d}   ·   " + " ".join(titel.upper()), font=font(MONO, 30), fill=HELL, anchor="lm")
-    d.line([64, 372, W - 64, 372], fill=(38, 44, 54), width=3)
+    d.text((64, 346), f"{si + 1:02d}  /  {n:02d}   ·   " + " ".join(titel.upper()), font=font(MONO, 30), fill=HELL, anchor="lm")
+    d.line([64, 388, W - 64, 388], fill=(38, 44, 54), width=3)
     anteil = (si + min(1.0, max(0.0, (t - t0) / max(0.1, t_ende - t0)))) / n
-    d.line([64, 372, 64 + (W - 128) * anteil, 372], fill=ak, width=5)
+    d.line([64, 388, 64 + (W - 128) * anteil, 388], fill=ak, width=5)
     # Schlagwort + Unterzeile
     if sz.get("gross"):
         g = 200; f = font(SCHWER, g)

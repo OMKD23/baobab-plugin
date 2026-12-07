@@ -82,7 +82,7 @@ def browser_starten(pw):
     sys.exit("Weder Edge noch Chrome gefunden. Einmal ausfuehren: python -m playwright install chromium")
 
 
-def aufnehmen(seite, audio, aus, titelbild):
+def aufnehmen(seite, audio, aus, titelbild, setup="mein-setup.json"):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -100,6 +100,11 @@ def aufnehmen(seite, audio, aus, titelbild):
         t = t.resize((round(t.width * f), round(t.height * f)))
         x, y = (t.width - W) // 2, (t.height - H) // 2
         puffer = io.BytesIO(); t.crop((x, y, x + W, y + H)).save(puffer, "JPEG", quality=94); titel = puffer.getvalue()
+    import kopf
+    marke = kopf.ebene(setup)
+    marke_datei = os.path.splitext(os.path.abspath(aus))[0] + "-kopf.png"
+    marke.save(marke_datei)
+    ab_bild = ":enable='gte(n,5)'" if titel else ""
     pruef = {int(bilder * a): n for n, a in enumerate((0.06, 0.28, 0.5, 0.72, 0.94), 1)}
     stamm = os.path.splitext(aus)[0]
     standbilder, fehler = [], []
@@ -116,7 +121,7 @@ def aufnehmen(seite, audio, aus, titelbild):
         except Exception:
             pass
         ffm = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-",
-                                "-i", audio, "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1.5,apad[a]", "-map", "0:v", "-map", "[a]",
+                                "-i", audio, "-i", marke_datei, "-filter_complex", f"[1:a]loudnorm=I=-14:TP=-1.5,apad[a];[0:v][2:v]overlay=0:0{ab_bild}[v]", "-map", "[v]", "-map", "[a]",
                                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
                                 "-t", f"{bilder / FPS:.3f}", "-movflags", "+faststart", aus], stdin=subprocess.PIPE)
         vorher = 0
@@ -127,12 +132,13 @@ def aufnehmen(seite, audio, aus, titelbild):
             foto = p.screenshot(type="jpeg", quality=92)
             if i in pruef:
                 name = f"{stamm}-pruef-{pruef[i]}.jpg"
-                open(name, "wb").write(foto); standbilder.append(foto)
+                kopf.stempeln(Image.open(io.BytesIO(foto)).convert("RGB"), marke).save(name, quality=90); standbilder.append(foto)
             ffm.stdin.write(titel if titel and i < 5 else foto)
             if i % (FPS * 5) == 0:
                 print(f"... {i // FPS} von {int(gesamt)} Sekunden", file=sys.stderr, flush=True)
         ffm.stdin.close(); ffm.wait()
         b.close()
+    os.remove(marke_datei)
     if ffm.returncode != 0:
         sys.exit("Das Video konnte nicht geschrieben werden.")
     hinweise = list(dict.fromkeys(fehler))[:5]
@@ -147,7 +153,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--audio", required=True)
     ap.add_argument("--text"); ap.add_argument("--nur-zeiten", action="store_true")
-    ap.add_argument("--seite"); ap.add_argument("--aus"); ap.add_argument("--titelbild")
+    ap.add_argument("--seite"); ap.add_argument("--aus"); ap.add_argument("--titelbild"); ap.add_argument("--setup", default="mein-setup.json")
     a = ap.parse_args()
     for datei in (a.audio, a.text, a.seite, a.titelbild):
         if datei and not os.path.exists(datei):
@@ -158,7 +164,7 @@ def main():
         return zeiten(a.audio, a.text)
     if not (a.seite and a.aus):
         sys.exit("Bitte --seite und --aus angeben.")
-    aufnehmen(a.seite, a.audio, a.aus, a.titelbild)
+    aufnehmen(a.seite, a.audio, a.aus, a.titelbild, a.setup)
 
 
 if __name__ == "__main__":
