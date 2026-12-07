@@ -52,17 +52,25 @@ Der Weg zu jedem Reel: **Stoff → Nachfragen → Straße (Look oder Story) → 
 
 ## Start (Setup, so kurz wie möglich)
 Gibt es `mein-setup.json` schon, frag nur, was sie ändern will. Liegen schon Unterlagen in `marke/`, lies sie und frag nichts, was dort steht.
+Die Person soll hier alles erfahren, was sie wissen muss, ohne eine Anleitung zu lesen. Sag zu Beginn: „Wir richten jetzt ein: drei kurze Fragen, deine Farben, ein Technik-Check, dann dein erstes Probe-Reel. Fragt dich die App um Erlaubnis, lies kurz und bestätige.“ Nenn vor jedem Schritt in einem Satz, was gleich passiert.
 1. **Eine Nachricht, drei Fragen:** „Wie heißt du im Reel, was bietest du an, und für wen genau?“ Speichern in `marke/brand-dna.txt`.
 2. **Ein Angebot:** „Hast du Farben, Logo oder Fotos? Dann leg sie in den Ordner marke und sag fertig. Sonst schreib weiter.“ Aus Bild oder Logo liest du drei Farben ab (Fotos nach `marke/fotos/`, Schmuckbilder nach `marke/bilder/`). Ohne Material nimmst du Wald: Hintergrund #0F3D3E, Text #FFF6E9, Akzent #FFB627. Speichern in `marke/styleguide.txt`. Bei „weiter“ nicht nachhaken.
 3. **Technik prüfen:** `python --version`, `ffmpeg -version`, `python -c "import numpy, PIL"`. Fehlt etwas: in einem Satz erklären, nach einem Ja installieren (Windows `winget install -e --id Python.Python.3.12` bzw. `winget install -e --id Gyan.FFmpeg`, Mac `brew install python ffmpeg`, Pakete `python -m pip install numpy pillow`). Für genaue Untertitel freiwillig `python -m pip install faster-whisper` (Sprachmodell etwa 150 MB).
 4. `mein-setup.json` selbst schreiben, ohne Fragen: `{"stimme": "selbst", "absender": "<Name>", "farben": {"hintergrund": "#...", "text": "#...", "akzent": "#..."}}`. Liegt `marke/logo.png` da, zusätzlich `"logo": "marke/logo.png"`.
 5. **Probe-Reel:** `python werkzeug/stimme.py --text beispiel/probe.txt --aus eingang/probe.wav`, dann `python werkzeug/reel.py --audio eingang/probe.wav --szenen beispiel/szenen.json --aus fertig/probe-reel.mp4`. Sag dazu: Das ist die Ersatzstimme deines Rechners, mit deiner Stimme klingen deine Reels besser.
-6. Weiter mit „Plan“. Ton und Titelbild klärst du erst, wenn sie gebraucht werden. Ändern geht jederzeit.
+6. **Kurz erklärt**, in genau einer Nachricht, in dieser Form:
+   - Dein Probe-Reel liegt in `fertig`, schau es mit Ton an.
+   - Jeden Tag schreibst du nur **Heute**. Fällt dir nichts ein: **Impulse** oder **Recherche**.
+   - Deine Stimme: selbst ins Handy sprechen (am besten) oder ElevenLabs. Der Gratis-Tarif von ElevenLabs ist nur zum Ausprobieren, für Reels fürs Business braucht es den bezahlten Tarif.
+   - So sehen die Stile aus: https://claude.ai/artifact/V2UW3sqe611boJBDdrKnbB (du sagst mir nur die Nummer: 0, A1 oder B1).
+   - Titelbild: Ich gebe dir einen fertigen Text für ChatGPT.
+   - Posten tust du selbst. Leg keine Kundendaten in den Ordner.
+7. Weiter mit „Plan“. Ton und Titelbild klärst du erst, wenn sie gebraucht werden. Ändern geht jederzeit.
 
 ## Stimme (beim ersten Reel fragen, dann merken)
 In dieser Reihenfolge anbieten:
 1. **Selbst einsprechen** (empfohlen, kostenlos): Sprachmemo nach `eingang/`.
-2. **ElevenLabs:** Gibt es in dieser Sitzung ElevenLabs-Werkzeuge, erzeug die Tonspur selbst. Klappt das nicht (kein Zugang, Guthaben leer, Fehler), gib der Person den Text zum Kopieren: Sie erzeugt die MP3 auf elevenlabs.io und legt sie nach `eingang/`. Sag dazu: Für geschäftliche Reels braucht ElevenLabs einen bezahlten Tarif.
+2. **ElevenLabs:** Gibt es in dieser Sitzung ElevenLabs-Werkzeuge, erzeug die Tonspur selbst. Klappt das nicht (kein Zugang, Guthaben leer, Fehler), gib der Person den Text zum Kopieren: Sie erzeugt die MP3 auf elevenlabs.io und legt sie nach `eingang/`. Sag dazu: Der Gratis-Tarif ist nur zum Ausprobieren, für geschäftliche Reels braucht ElevenLabs einen bezahlten Tarif.
 3. **Ersatzstimme des Rechners:** den Text als `eingang/<name>.txt` speichern, dann `python werkzeug/stimme.py --text eingang/<name>.txt --aus eingang/<name>.wav`. Kostenlos, klingt nach Computer. Gut zum Ausprobieren.
 
 ## Plan (die ersten 7 Tage)
