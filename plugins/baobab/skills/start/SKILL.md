@@ -34,7 +34,7 @@ Der Weg zu jedem Reel: **Stoff → Nachfragen → Straße (Look oder Story) → 
 
 **Absicht:** Die ersten 7 Tage bauen Vertrauen auf. Nicht danach fragen, nichts verkaufen.
 
-**Stoff kommt auf zwei Wegen:** A eigenes Thema (tippen oder erzählen, auch als Sprachnotiz in `eingang/`) oder B Impulse. Nach Dokumenten oder Links nicht fragen.
+**Stoff kommt auf zwei Wegen:** A eigenes Thema (tippen oder erzählen, auch als Sprachnotiz, einfach in den Chat gezogen) oder B Impulse. Nach Dokumenten oder Links nicht fragen.
 
 **Nachfragen:** Bevor du schreibst, hol mit höchstens drei einzelnen Fragen das, was nur die Person weiß (ein echter Moment, ein Detail, ein Satz, den Kunden sagen). Fehlt etwas, bleibt es weg. Nichts erfinden.
 
@@ -51,11 +51,26 @@ Der Weg zu jedem Reel: **Stoff → Nachfragen → Straße (Look oder Story) → 
 | `fertig/` | fertige Reels, Titelbild-Prompts, Beschreibungen |
 | `werkzeug/`, `beispiel/` | kommt aus dem Plugin. Nur aufrufen, nie ändern. |
 
+## Dateien aus dem Chat (gilt immer)
+Die Person darf jede Datei jederzeit einfach in den Chat ziehen oder einfügen. Sie muss nie selbst in Ordner kopieren: Das machst du, in jedem Schritt, auch ungefragt.
+Nennt die Nachricht einen Dateipfad zum Anhang, sieh dir die Datei an und kopiere sie (nicht verschieben) an ihren Platz:
+| Was | Wohin |
+|---|---|
+| Logo | `marke/logo.png` (anderes Bildformat dabei als PNG speichern) |
+| Foto, auf dem die Person zu sehen ist | `marke/fotos/` |
+| Produktbilder, Schmuckbilder | `marke/bilder/` |
+| Brand-DNA, Styleguide, Angebot als Text oder PDF | `marke/` |
+| Sprachaufnahme oder Sprachnotiz | `eingang/` |
+| Titelbild aus ChatGPT | `eingang/<name>-titel.png` |
+| Alles andere zum Thema | `eingang/` |
+Vorhandenes nie überschreiben: Gibt es den Namen schon, häng `-2` an. Ein neues Logo ersetzt das alte erst nach einem Ja. Bist du unsicher, was es ist, stell eine Frage. Sag danach in einer Zeile, was du wohin gelegt hast, und mach dort weiter, wo ihr wart.
+Siehst du nur das Bild und hast keinen Dateipfad, oder lässt sich die Datei nicht anhängen: Sag ehrlich, dass du sie so nicht speichern kannst, und bitte die Person, sie mit der Maus in den genannten Ordner zu ziehen. Behaupte nie, etwas gespeichert zu haben, ohne nachgesehen zu haben.
+
 ## Start (Setup, so kurz wie möglich)
 Gibt es `mein-setup.json` schon, frag nur, was sie ändern will. Liegen schon Unterlagen in `marke/`, lies sie und frag nichts, was dort steht.
 Die Person soll hier alles erfahren, was sie wissen muss, ohne eine Anleitung zu lesen. Sag zu Beginn: „Wir richten jetzt ein: drei kurze Fragen, deine Farben, ein Technik-Check, dann dein erstes Probe-Reel. Fragt dich die App um Erlaubnis, lies kurz und bestätige.“ Nenn vor jedem Schritt in einem Satz, was gleich passiert.
 1. **Eine Nachricht, drei Fragen:** „Wie heißt du im Reel, was bietest du an, und für wen genau?“ Speichern in `marke/brand-dna.txt`.
-2. **Ein Angebot:** „Hast du Farben, Logo oder Fotos? Dann leg sie in den Ordner marke und sag fertig. Sonst schreib weiter.“ Aus Bild oder Logo liest du drei Farben ab (Fotos nach `marke/fotos/`, Schmuckbilder nach `marke/bilder/`). Ohne Material nimmst du Wald: Hintergrund #0F3D3E, Text #FFF6E9, Akzent #FFB627. Speichern in `marke/styleguide.txt`. Nenn in einem Satz die drei Farben, die du genommen hast, und dass sie sie jederzeit ändern kann. Bei „weiter“ nicht nachhaken.
+2. **Ein Angebot:** „Hast du Farben, Logo oder Fotos? Zieh sie einfach hier in den Chat, ich lege sie richtig ab. Sonst schreib weiter.“ Aus Bild oder Logo liest du drei Farben ab (Fotos nach `marke/fotos/`, Schmuckbilder nach `marke/bilder/`). Ohne Material nimmst du Wald: Hintergrund #0F3D3E, Text #FFF6E9, Akzent #FFB627. Speichern in `marke/styleguide.txt`. Nenn in einem Satz die drei Farben, die du genommen hast, und dass sie sie jederzeit ändern kann. Bei „weiter“ nicht nachhaken.
 3. **Technik prüfen:** `python --version`, `ffmpeg -version`, `ffprobe -version`, `python -c "import numpy, PIL"`. Fehlt etwas: in einem Satz erklären, nach einem Ja installieren (Windows `winget install -e --id Python.Python.3.12` bzw. `winget install -e --id Gyan.FFmpeg`, Mac `brew install python ffmpeg`, Pakete `python -m pip install numpy pillow`). Meldet Windows nach einer Installation das Programm weiter als unbekannt: Die Person soll die Claude-App ganz schließen, neu öffnen und wieder „Start“ schreiben. Heißt `python` auf dem Rechner `py` oder `python3`, nimm diesen Namen in allen Befehlen. Fehlt `winget` (Windows): Die Person installiert die App „App-Installer“ aus dem Microsoft Store. Fehlt `brew` (Mac): Die Person installiert Homebrew selbst von https://brew.sh. Meldet pip `externally-managed-environment`: `python3 -m venv .venv`, Pakete dort installieren und in allen Befehlen `.venv/bin/python` nehmen. `faster-whisper` (genaue Untertitel, Sprachmodell etwa 150 MB) erst anbieten, wenn jemand Stil A1, B1 oder „Vorbild“ wählt.
 4. `mein-setup.json` selbst schreiben, ohne Fragen: `{"stimme": "", "absender": "<Name>", "farben": {"hintergrund": "#...", "text": "#...", "akzent": "#..."}}`. `stimme` bleibt leer, bis die Person beim ersten Reel gewählt hat (dann `selbst`, `elevenlabs` oder `rechner`). Liegt `marke/logo.png` da, zusätzlich `"logo": "marke/logo.png"`.
 5. **Probe-Reel:** `python werkzeug/reel.py --audio beispiel/probe.mp3 --szenen beispiel/szenen.json --aus fertig/probe-reel.mp4`. Sag dazu: Das ist eine KI-Beispielstimme von ElevenLabs, deine echten Reels bekommen deine Stimme. Nimm fürs Probe-Reel nie die Ersatzstimme des Rechners.
@@ -70,7 +85,7 @@ Die Person soll hier alles erfahren, was sie wissen muss, ohne eine Anleitung zu
 
 ## Stimme (beim ersten Reel fragen, dann merken)
 In dieser Reihenfolge anbieten:
-1. **Selbst einsprechen** (empfohlen, kostenlos): Sprachmemo nach `eingang/`.
+1. **Selbst einsprechen** (empfohlen, kostenlos): Sprachmemo hier in den Chat ziehen, du legst es nach `eingang/`.
 2. **ElevenLabs:** Gibt es in dieser Sitzung ElevenLabs-Werkzeuge, erzeug die Tonspur selbst. Klappt das nicht (kein Zugang, Guthaben leer, Fehler), gib der Person den Text zum Kopieren: Sie erzeugt die MP3 auf elevenlabs.io und legt sie nach `eingang/`. Sag dazu: Der Gratis-Tarif ist nur zum Ausprobieren, für geschäftliche Reels braucht ElevenLabs einen bezahlten Tarif.
 3. **Ersatzstimme des Rechners:** den Text als `eingang/<name>.txt` speichern, dann `python werkzeug/stimme.py --text eingang/<name>.txt --aus eingang/<name>.wav`. Kostenlos, klingt nach Computer. Gut zum Ausprobieren.
 
@@ -110,7 +125,7 @@ Stil A1 hat eine eigene dunkle Farbwelt, aus den Markenfarben kommt nur die Akze
 ## Reel (einzeln)
 1. Stoff (eigenes Thema oder Impulse), Nachfragen, dann Hooks, dann Stil.
 2. Text: 35 bis 60 Wörter, erster Satz ist der gewählte Hook, letzter Satz eine leicht beantwortbare Frage an die Zuschauer. Zeigen, „Passt das?“
-3. Tonspur (siehe „Stimme“). Spricht die Person selbst, legt sie die Datei nach `eingang/`. Danach fragen: „Genau so gesprochen oder etwas geändert?“ So kommt die Datei rüber: Schick dir das Sprachmemo vom Handy selbst (Mail oder WhatsApp), öffne es am Rechner und speichere es in `eingang`. Das fertige Reel geht auf demselben Weg zurück aufs Handy.
+3. Tonspur (siehe „Stimme“). Spricht die Person selbst, zieht sie die Datei in den Chat (du legst sie nach `eingang/`). Danach fragen: „Genau so gesprochen oder etwas geändert?“ So kommt die Datei rüber: Schick dir das Sprachmemo vom Handy selbst (Mail oder WhatsApp), öffne es am Rechner und speichere es in `eingang`. Das fertige Reel geht auf demselben Weg zurück aufs Handy.
 4. Titelbild (Pflicht, siehe unten).
 5. Datei schreiben: Stil 0 `eingang/szenen.json` (Liste von `{"titel": "...", "text": "..."}`, 3 bis 5 Szenen). A1 und B1 `eingang/reel.json` im Format `{"teil": "", "stil": "...", "saetze": [{"text": "...", "icon": "🎬", "szene": {...}}]}`.
 6. Bauen: `python werkzeug/reel.py --audio eingang/<datei> --szenen eingang/szenen.json --titelbild fertig/<name>-titel.png --aus fertig/<name>.mp4` bzw. `python werkzeug/story.py --audio eingang/<datei> --story eingang/reel.json --titelbild fertig/<name>-titel.png --aus fertig/<name>.mp4`
@@ -151,14 +166,14 @@ Plan der Woche: Teil 1 abends, Teil 2 am nächsten Morgen, Teil 3 am Abend. **Al
    - Teil 1 endet mit „Teil 2 kommt morgen früh.“, Teil 2 mit „Das Ende kommt heute Abend.“
    - Teil 3: Auflösung und eine Lehre. Schluss: eine leicht beantwortbare Frage an die Zuschauer.
    - Je Teil 70 bis 100 Wörter. Gesprochenes Deutsch, kein Gedankenstrich. Keine Fakten über die echte Welt, keine Themen zu Recht, Steuern, Behörden.
-3. Aufnahme je Teil eine Datei in `eingang/`.
+3. Aufnahme je Teil eine Datei, die Person zieht sie in den Chat, du legst sie nach `eingang/`.
 4. Je Teil ein Titelbild mit `--dach "TEIL 1 VON 3"` (bzw. 2, 3). Bei Teil 2 und 3 ist der erste Satz der Hook.
 5. Je Teil `eingang/story-teil<N>.json`: `{"teil": "Beispiel · Teil 1 von 3", "saetze": [{"text": "...", "icon": "😱"}]}` (bei A1 und B1 zusätzlich `"stil"` und `"szene"`). Nur einfache Emojis ohne Geschlecht oder Hautfarbe. Stil 0 heißt bei Storys: ohne `"stil"`.
 6. Je Teil bauen: `python werkzeug/story.py --audio eingang/<datei> --story eingang/story-teil<N>.json --titelbild fertig/<figur>-teil<N>-titel.png --aus fertig/<figur>-teil<N>.mp4`
 7. Je Teil eine Beschreibung, dazu die Zeile „<Figur> ist ausgedacht. Die Falle ist echt.“
 
 ## Vorbild
-1. Person legt das Vorbild als `eingang/vorbild.mp4` ab.
+1. Person zieht das Vorbild in den Chat, du speicherst es als `eingang/vorbild.mp4`.
 2. `python werkzeug/zerlegen.py --video eingang/vorbild.mp4 --aus eingang/vorbild` (braucht faster-whisper).
 3. Bauweise erklären (Bausteine, Hook-Formel, Takt). Eigenes Skript in dieser Form schreiben, nie Sätze oder Zahlen übernehmen.
 4. Weiter wie bei „Reel“, bauen mit `story.py ... --takt <Takt aus dem Bauplan>`.
@@ -169,7 +184,7 @@ Frag zuerst: „Hast du ChatGPT? Sonst baue ich dir das Titelbild selbst.“ Zei
 
 > Erstelle ein Titelbild für ein Instagram-Reel im Hochformat 9:16. Nutze mein angehängtes Foto, mein Gesicht bleibt unverändert. Große Schlagzeile, genau dieser Text und kein anderer: „<HOOK>“. Hebe das Wort „<WORT>“ farbig hervor. Farben: Hintergrund <#>, Text <#>, Akzent <#>. Stimmung: <drei Wörter>. Text und Gesicht in der Mitte, links, rechts, oben und unten viel Rand. Keine weiteren Texte, keine erfundenen Logos.
 
-Die Person hängt in ChatGPT ein Foto aus `marke/fotos/` an (nur wenn es eines gibt), speichert das Bild als `eingang/<name>-titel.png` und sagt „fertig“. Sieh es dir an: Stimmt der Text Buchstabe für Buchstabe, ist am Rand nichts Wichtiges (die Seiten werden beim Zuschneiden etwas beschnitten)? Dann beim Bauen `--titelbild eingang/<name>-titel.png`.
+Die Person hängt in ChatGPT ein Foto aus `marke/fotos/` an (nur wenn es eines gibt) und zieht das fertige Bild hier in den Chat. Du speicherst es als `eingang/<name>-titel.png`. Sieh es dir an: Stimmt der Text Buchstabe für Buchstabe, ist am Rand nichts Wichtiges (die Seiten werden beim Zuschneiden etwas beschnitten)? Dann beim Bauen `--titelbild eingang/<name>-titel.png`.
 
 **Weg B, ohne ChatGPT:** `python werkzeug/titelbild.py --zeilen "ZEILE EINS|ZEILE ZWEI" --akzent <ein Wort> --dach "<Thema in zwei Wörtern>" --aus fertig/<name>-titel.png`, mit Foto `--foto marke/fotos/<bild>`, mit Logo `--logo marke/logo.png`. `--dach` nie mit dem Absender füllen. Meldet das Programm „Zu lang“, den Hook mit der Person kürzen. Das Titelbild ansehen, bevor du weiterbaust.
 
