@@ -1,0 +1,14 @@
+{
+  "name": "baobab-club",
+  "description": "Baobab, KI Content System im KI-Elefanten-Club",
+  "owner": {
+    "name": "Marcel Koch - OneMission Digital"
+  },
+  "plugins": [
+    {
+      "name": "baobab",
+      "source": "./plugins/baobab",
+      "description": "Baobab, KI Content System (Testfassung)"
+    }
+  ]
+}

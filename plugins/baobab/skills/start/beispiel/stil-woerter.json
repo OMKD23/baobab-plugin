@@ -1,0 +1,152 @@
+{
+ "teil": "",
+ "saetze": [
+  {
+   "text": "Du musst kein Video schneiden können, um jeden Tag ein Reel zu posten.",
+   "icon": "🎬",
+   "szene": {
+    "kopf": "Kein Videoschnitt.",
+    "kopf_farbe": "akzent",
+    "elemente": [
+     {
+      "typ": "zeile",
+      "text": "Trotzdem jeden Tag",
+      "wort": "jeden"
+     },
+     {
+      "typ": "zeile",
+      "text": "ein Reel.",
+      "wort": "Reel"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Die meisten hören nach ein paar Tagen auf, weil jedes Video so viel Schnitt frisst.",
+   "icon": "⏳",
+   "szene": {
+    "kopf": "Die meisten hören auf.",
+    "elemente": [
+     {
+      "typ": "zeile",
+      "text": "Nach ein paar Tagen.",
+      "farbe": "rot",
+      "wort": "Tagen"
+     },
+     {
+      "typ": "zeile",
+      "text": "Zu viel Schnitt.",
+      "farbe": "rot",
+      "wort": "Schnitt"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Bei uns sprichst du deinen Text nur noch am Handy ein, und Claude baut daraus das fertige Reel.",
+   "icon": "📱",
+   "szene": {
+    "kopf": "Bei uns:",
+    "elemente": [
+     {
+      "typ": "karte",
+      "text": "Du sprichst am Handy",
+      "wort": "Handy"
+     },
+     {
+      "typ": "karte",
+      "text": "Claude baut das Reel",
+      "wort": "Claude"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Und das Beste kommt noch.",
+   "icon": "👀",
+   "pause": true,
+   "szene": {
+    "kopf": "Und das Beste",
+    "elemente": [
+     {
+      "typ": "gross",
+      "text": "KOMMT NOCH.",
+      "farbe": "akzent",
+      "wort": "kommt"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Untertitel, Schnitt, Geräusche und Lautstärke macht ein kleines Programm auf deinem eigenen Rechner.",
+   "icon": "💻",
+   "szene": {
+    "kopf": "Läuft von selbst:",
+    "elemente": [
+     {
+      "typ": "karte",
+      "text": "Untertitel",
+      "wort": "Untertitel"
+     },
+     {
+      "typ": "karte",
+      "text": "Schnitt",
+      "wort": "Schnitt"
+     },
+     {
+      "typ": "karte",
+      "text": "Geräusche",
+      "wort": "Geräusche"
+     },
+     {
+      "typ": "karte",
+      "text": "Lautstärke",
+      "wort": "Lautstärke"
+     },
+     {
+      "typ": "zeile",
+      "text": "auf deinem Rechner.",
+      "farbe": "akzent",
+      "wort": "Rechner"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Du kümmerst dich nur noch um das, was du sagen willst.",
+   "icon": "💡",
+   "szene": {
+    "kopf": "Du kümmerst dich nur um",
+    "elemente": [
+     {
+      "typ": "gross",
+      "text": "DEINE WORTE.",
+      "farbe": "akzent",
+      "wort": "sagen"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Komm in den KI-Elefanten-Club und bau dein erstes Reel mit uns.",
+   "icon": "🐘",
+   "szene": {
+    "kopf": "Komm in den",
+    "elemente": [
+     {
+      "typ": "gross",
+      "text": "KI-ELEFANTEN-CLUB",
+      "farbe": "akzent",
+      "wort": "Elefanten"
+     },
+     {
+      "typ": "zeile",
+      "text": "Bau dein erstes Reel mit uns.",
+      "wort": "bau"
+     }
+    ]
+   }
+  }
+ ],
+ "stil": "woerter"
+}

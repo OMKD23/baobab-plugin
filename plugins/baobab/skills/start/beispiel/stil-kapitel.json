@@ -1,0 +1,145 @@
+{
+ "teil": "",
+ "saetze": [
+  {
+   "text": "Du musst kein Video schneiden können, um jeden Tag ein Reel zu posten.",
+   "icon": "🎬",
+   "szene": {
+    "kapitel": "Dein Reel",
+    "gross": "JEDEN TAG",
+    "unter": "ohne Videoschnitt",
+    "pose": "winkt",
+    "akzent": [
+     "Reel"
+    ]
+   }
+  },
+  {
+   "text": "Die meisten hören nach ein paar Tagen auf, weil jedes Video so viel Schnitt frisst.",
+   "icon": "⏳",
+   "szene": {
+    "kapitel": "Das Problem",
+    "gross": "SCHNITT",
+    "unter": "frisst deine Zeit",
+    "pose": "zuckt",
+    "pose_wort": "auf",
+    "akzent": [
+     "Schnitt"
+    ],
+    "elemente": [
+     {
+      "label": "Tag 1",
+      "text": "Reel gepostet",
+      "wort": "meisten"
+     },
+     {
+      "label": "Tag 4",
+      "text": "aufgehört",
+      "wort": "Tagen"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Bei uns sprichst du deinen Text nur noch am Handy ein, und Claude baut daraus das fertige Reel.",
+   "icon": "📱",
+   "szene": {
+    "kapitel": "Schritt 1",
+    "gross": "HANDY",
+    "unter": "einsprechen, fertig",
+    "pose": "zeigt",
+    "pose_wort": "Handy",
+    "akzent": [
+     "Handy",
+     "Claude"
+    ],
+    "elemente": [
+     {
+      "label": "Sprachmemo",
+      "text": "Dein Text",
+      "wort": "Handy"
+     },
+     {
+      "label": "Claude",
+      "text": "baut das Reel",
+      "wort": "Claude"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Und das Beste kommt noch.",
+   "icon": "👀",
+   "pause": true,
+   "szene": {
+    "kapitel": "Moment",
+    "gross": "UND DAS BESTE",
+    "unter": "kommt noch",
+    "pose": "ruhig"
+   }
+  },
+  {
+   "text": "Untertitel, Schnitt, Geräusche und Lautstärke macht ein kleines Programm auf deinem eigenen Rechner.",
+   "icon": "💻",
+   "szene": {
+    "kapitel": "Schritt 2",
+    "gross": "AUTOMATISCH",
+    "unter": "auf deinem Rechner",
+    "pose": "weist",
+    "akzent": [
+     "Rechner"
+    ],
+    "elemente": [
+     {
+      "label": "01",
+      "text": "Untertitel",
+      "wort": "Untertitel"
+     },
+     {
+      "label": "02",
+      "text": "Schnitt",
+      "wort": "Schnitt"
+     },
+     {
+      "label": "03",
+      "text": "Geräusche",
+      "wort": "Geräusche"
+     },
+     {
+      "label": "04",
+      "text": "Lautstärke",
+      "wort": "Lautstärke"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Du kümmerst dich nur noch um das, was du sagen willst.",
+   "icon": "💡",
+   "szene": {
+    "kapitel": "Dein Teil",
+    "gross": "DEINE WORTE",
+    "unter": "sonst nichts",
+    "pose": "jubelt",
+    "pose_wort": "sagen",
+    "akzent": [
+     "sagen"
+    ]
+   }
+  },
+  {
+   "text": "Komm in den KI-Elefanten-Club und bau dein erstes Reel mit uns.",
+   "icon": "🐘",
+   "szene": {
+    "kapitel": "Los",
+    "gross": "KI-ELEFANTEN-CLUB",
+    "unter": "bau dein erstes Reel mit uns",
+    "pose": "winkt",
+    "akzent": [
+     "Club"
+    ]
+   }
+  }
+ ],
+ "stil": "kapitel"
+}
