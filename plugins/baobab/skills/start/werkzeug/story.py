@@ -400,9 +400,9 @@ def main():
         rng = np.random.default_rng(1); pegel = np.max(np.abs(spur)) + 1e-9
         def lege(sig, t, db):
             p = int(SR * max(0, t)); spur[p:p + len(sig)] += sig[:max(0, len(spur) - p)] * pegel * 10 ** (db / 20)
-        lege(schlag(), 0.0, -10)
-        for t in schnitte[1:]: lege(wusch(rng, 0.25), t - 0.08, -22)
-        for t in satz_t[1:-1]: lege(klick(), t - 0.02, -20)
+        lege(schlag(), 0.0, -7)
+        for t in schnitte[1:]: lege(wusch(rng, 0.25), t - 0.08, -15)
+        for t in satz_t[1:-1]: lege(klick(), t - 0.02, -15)
         for t in kunst_t: lege(schlag(), t + 0.05, -8)
         ab_i = next((i for i, s in enumerate(story["saetze"]) if s.get("ab")), None)
         ab_zeit = [None, None]
@@ -421,7 +421,7 @@ def main():
                     if w["t"] >= ab_t - 0.01 and ziel and (n == ziel or n.startswith(ziel) or (len(ziel) >= 5 and ziel in n)):
                         tz = w["t"]; break
                 e["_t"] = tz if tz is not None else ab_t + 0.35 * (k + 1); ab_t = e["_t"]
-                lege(klick(), e["_t"] - 0.02, -19)
+                lege(klick(), e["_t"] - 0.02, -14)
         for i, sz in enumerate(story["saetze"]):
             pw = (sz.get("szene") or {}).get("pose_wort")
             if pw:

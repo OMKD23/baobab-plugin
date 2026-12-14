@@ -72,7 +72,7 @@ def ton_bauen(audio, szenen, tmp):
     stimme = len(v) / SR; wechsel = [0.0]; summe = 0
     for n in woerter[:-1]:
         summe += n; wechsel.append(VORLAUF + stimme * summe / sum(woerter))
-    rng = np.random.default_rng(1); pegel = 10 ** (-14 / 20) * np.max(np.abs(v))
+    rng = np.random.default_rng(1); pegel = 10 ** (-9 / 20) * np.max(np.abs(v))
     for i, t in enumerate(wechsel):
         s = wusch(rng) if i % 2 == 0 else klick(); p = int(SR * t)
         gesamt[p:p + len(s)] += s[:len(gesamt) - p] * pegel

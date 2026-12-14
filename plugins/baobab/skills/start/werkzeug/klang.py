@@ -13,7 +13,7 @@ if not os.path.isfile(a.video):
 if os.path.abspath(a.video) == os.path.abspath(a.aus):
     sys.exit("Bitte einen neuen Namen für --aus nehmen.")
 
-log = subprocess.run(["ffmpeg", "-hide_banner", "-i", a.video, "-af", "silencedetect=noise=-35dB:d=0.25", "-f", "null", "-"],
+log = subprocess.run(["ffmpeg", "-hide_banner", "-i", a.video, "-af", "silencedetect=noise=-35dB:d=0.17", "-f", "null", "-"],
                      capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
 enden = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
 
@@ -28,11 +28,11 @@ with tempfile.TemporaryDirectory() as tmp:
         p = int(SR * max(0, t)); teil = sig[:max(0, len(spur) - p)]
         spur[p:p + len(teil)] += teil * pegel * 10 ** (db / 20)
 
-    lege(schlag(), 0.0, -10)
+    lege(schlag(), 0.0, -7)
     gesetzt = [0.0]
     for t in enden:
         if t - gesetzt[-1] >= 1.5 and t < len(spur) / SR - 0.8:
-            lege(wusch(rng, 0.25), t - 0.12, -20); gesetzt.append(t)
+            lege(wusch(rng, 0.25), t - 0.12, -12); gesetzt.append(t)
     spur = np.clip(spur, -1, 1)
     w = wave.open(mix, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((spur * 32767).astype(np.int16).tobytes()); w.close()
